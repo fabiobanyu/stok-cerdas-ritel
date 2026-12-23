@@ -8,7 +8,7 @@ import pytest
 
 from src.data import AKAR, TABEL
 from src.keputusan import tingkat_aman
-from src.siapkan_demo import METODE, pilih_deret
+from src.siapkan_demo import METODE, halaman_berversi, pilih_deret
 from src.telaah_lanjutan import ASLI, MENTAH
 
 
@@ -16,6 +16,12 @@ from src.telaah_lanjutan import ASLI, MENTAH
 def demo():
     teks = (AKAR / "demo" / "data.js").read_text(encoding="utf-8")
     return json.loads(teks.removeprefix("window.STOK = ").rstrip().rstrip(";"))
+
+
+def test_penanda_versi_terbaru():
+    teks = (AKAR / "demo" / "index.html").read_text(encoding="utf-8")
+    assert teks.count("?v=") == 3
+    assert teks == halaman_berversi()
 
 
 def test_deret_berlapis_dan_lengkap(demo):

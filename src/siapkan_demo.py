@@ -2,8 +2,11 @@
 
 python -m src.siapkan_demo rekam nyata|buatan   (putar ulang uji akhir, simpan prakiraannya)
 python -m src.siapkan_demo tulis                (buat demo/data.js)
+python -m src.siapkan_demo versi                (perbarui penanda versi berkas di index.html)
 """
+import hashlib
 import json
+import re
 import sys
 
 import numpy as np
@@ -90,7 +93,21 @@ def tulis():
     tujuan.parent.mkdir(exist_ok=True)
     tujuan.write_text("window.STOK = " + json.dumps(isi, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(len(deret), "deret,", round(tujuan.stat().st_size / 1024), "KB")
+    versi()
+
+
+def halaman_berversi():
+    """index.html dengan sidik isi tiap berkas, supaya peramban tidak memakai salinan lama."""
+    def tandai(m):
+        isi = (AKAR / "demo" / m[1]).read_text(encoding="utf-8")
+        return f'"{m[1]}?v={hashlib.sha256(isi.encode()).hexdigest()[:8]}"'
+    teks = (AKAR / "demo" / "index.html").read_text(encoding="utf-8")
+    return re.sub(r'"(style\.css|data\.js|app\.js)(?:\?v=\w+)?"', tandai, teks)
+
+
+def versi():
+    (AKAR / "demo" / "index.html").write_text(halaman_berversi(), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    rekam(sys.argv[2]) if sys.argv[1] == "rekam" else tulis()
+    rekam(sys.argv[2]) if sys.argv[1] == "rekam" else {"tulis": tulis, "versi": versi}[sys.argv[1]]()

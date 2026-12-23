@@ -113,20 +113,19 @@ th:first-child, td:first-child { text-align: left; }
 .jalur b { font-family: var(--judul); font-size: 1.08rem; white-space: nowrap; }
 .catatan { margin-top: 18px; }
 
-.telaah { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 44px; align-items: start; }
-.telaah h2 { grid-column: 1 / -1; }
 .telaah p + p { margin-top: 12px; }
+#simulasi { background: var(--putih); border-radius: 10px; padding: 20px 22px 24px; margin-top: 22px; }
 .kel { margin-top: 20px; }
 .kel h4 { font-size: 1rem; font-weight: 600; margin: 0; }
 .baris small { grid-column: 2; margin-top: -10px; font-size: .88rem; color: var(--tinta-2); }
 
-.kerja ol { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding: 0; margin: 22px 0 0; }
-.kerja li { counter-increment: n; border-top: 7px solid #75839a; }
+.kerja ol { list-style: none; counter-reset: n; display: grid; gap: 24px; padding: 0; margin: 20px 0 0; }
+.kerja li { counter-increment: n; display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 18px; }
 .kerja li::before {
-  content: counter(n); display: inline-block; background: var(--label); font: 700 1.15rem/1 var(--judul);
-  padding: 7px 12px 5px; border-radius: 0 0 3px 3px;
+  content: counter(n); grid-row: span 2; align-self: start; text-align: center; background: var(--label);
+  font: 700 1.2rem/1 var(--judul); padding: 10px 0 8px; border-radius: 3px;
 }
-.kerja h3 { margin: 14px 0 6px; }
+.kerja h3 { margin: 0 0 4px; }
 .batas ul { padding-left: 1.15em; margin: 14px 0 0; }
 .batas li + li { margin-top: 7px; }
 footer { padding-block: 60px 44px; color: var(--tinta-2); font-size: .92rem; }
@@ -135,13 +134,15 @@ footer { padding-block: 60px 44px; color: var(--tinta-2); font-size: .92rem; }
   .alat { grid-template-columns: 1fr; }
   .hasil { order: -1; border-bottom: 1px solid var(--garis); }
   .kendali { border-right: 0; }
-  .dua, .telaah { grid-template-columns: 1fr; }
+  .dua { grid-template-columns: 1fr; }
   .batang + .batang { margin-top: 20px; }
-  .telaah { row-gap: 22px; }
-  .kerja ol { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 560px) {
   h1, h2 { text-wrap: balance; }
+  .kerja li { column-gap: 12px; row-gap: 8px; align-items: center; }
+  .kerja li::before { grid-row: auto; }
+  .kerja h3 { margin: 0; }
+  .kerja p { grid-column: 1 / -1; }
   .atas, main, footer { padding-inline: 16px; }
   .alat { margin-inline: -16px; border-radius: 0; }
   .kendali, .hasil { padding: 20px 16px; }
