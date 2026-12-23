@@ -1,0 +1,13 @@
+kelompok,porsi_hari_%,rata_permintaan,metode,cakupan_q50
+Stok lengkap,54.582,0.515,"LightGBM, permintaan asli",72.891
+Stok lengkap,54.582,0.515,"LightGBM, dipulihkan + ketidakpastian",73.66
+Stok lengkap,54.582,0.515,"LightGBM, mentah",63.613
+Habis 1-2 jam,5.763,0.985,"LightGBM, permintaan asli",35.693
+Habis 1-2 jam,5.763,0.985,"LightGBM, dipulihkan + ketidakpastian",32.006
+Habis 1-2 jam,5.763,0.985,"LightGBM, mentah",15.679
+Habis 3-15 jam,39.655,1.184,"LightGBM, permintaan asli",22.11
+Habis 3-15 jam,39.655,1.184,"LightGBM, dipulihkan + ketidakpastian",19.027
+Habis 3-15 jam,39.655,1.184,"LightGBM, mentah",8.052
+Semua hari,100.0,0.808,"LightGBM, permintaan asli",50.61
+Semua hari,100.0,0.808,"LightGBM, dipulihkan + ketidakpastian",49.595
+Semua hari,100.0,0.808,"LightGBM, mentah",38.818

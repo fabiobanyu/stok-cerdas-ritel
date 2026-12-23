@@ -1,0 +1,9 @@
+skenario,metode,hari_uji,WAPE_%,WPE_%
+Pola habis nyata ditempel,Tanpa pemulihan,300000,41.953,-41.953
+Pola habis nyata ditempel,Profil jam,300000,24.657,0.731
+Pola habis nyata ditempel,Profil jam + kebiasaan,300000,18.545,2.731
+Pola habis nyata ditempel,LightGBM,300000,17.781,-3.439
+Stok terbatas,Tanpa pemulihan,181252,30.968,-30.968
+Stok terbatas,Profil jam,181252,31.875,24.282
+Stok terbatas,Profil jam + kebiasaan,181252,14.922,1.58
+Stok terbatas,LightGBM,181252,14.052,-2.953

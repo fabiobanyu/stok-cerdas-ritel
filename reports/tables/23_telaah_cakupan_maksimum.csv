@@ -1,0 +1,13 @@
+kelompok,porsi_hari_%,rata_tercatat,metode,cakupan_maks_q50,cakupan_maks_q60,cakupan_maks_q70,cakupan_maks_q80,cakupan_maks_q90,stok_q50_vs_tercatat_%
+Stok lengkap,58.997,1.075,Kuantil 28 hari,49.108,57.97,64.678,74.317,84.187,-14.418
+Stok lengkap,58.997,1.075,"LightGBM, mentah",54.288,63.546,72.623,81.375,90.422,-0.868
+Stok lengkap,58.997,1.075,"LightGBM, dipulihkan + ketidakpastian",66.796,75.467,83.539,90.383,96.001,13.802
+Habis 1-2 jam,5.97,1.325,Kuantil 28 hari,31.001,39.637,46.698,58.283,71.147,-26.886
+Habis 1-2 jam,5.97,1.325,"LightGBM, mentah",34.747,44.392,55.2,67.064,81.325,-13.034
+Habis 1-2 jam,5.97,1.325,"LightGBM, dipulihkan + ketidakpastian",51.088,61.742,73.51,83.14,92.752,2.601
+Habis 3-15 jam,31.437,1.082,Kuantil 28 hari,40.339,49.012,55.724,66.346,77.663,-15.222
+Habis 3-15 jam,31.437,1.082,"LightGBM, mentah",46.443,56.404,66.45,76.639,88.027,1.425
+Habis 3-15 jam,31.437,1.082,"LightGBM, dipulihkan + ketidakpastian",62.488,72.044,81.557,89.279,95.937,21.015
+Semua hari,100.0,1.054,Kuantil 28 hari,47.079,55.555,62.048,71.771,81.922,-12.765
+Semua hari,100.0,1.054,"LightGBM, mentah",52.292,61.463,70.624,79.699,89.468,2.236
+Semua hari,100.0,1.054,"LightGBM, dipulihkan + ketidakpastian",65.693,74.45,82.907,89.948,95.929,19.544

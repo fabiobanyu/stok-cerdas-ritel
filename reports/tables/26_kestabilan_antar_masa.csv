@@ -1,0 +1,7 @@
+masa,acuan,hemat_%,bawah,atas
+"Validasi, 12-25 Jun",Kuantil 28 hari,18.168,17.706,18.652
+"Validasi, 12-25 Jun","LightGBM, mentah",1.698,1.289,2.042
+"Gladi bersih, 12-18 Jun",Kuantil 28 hari,16.934,16.38,17.473
+"Gladi bersih, 12-18 Jun","LightGBM, mentah",-3.437,-3.796,-3.083
+"Uji akhir, 26 Jun-2 Jul",Kuantil 28 hari,15.29,14.362,16.311
+"Uji akhir, 26 Jun-2 Jul","LightGBM, mentah",-7.737,-8.475,-7.066

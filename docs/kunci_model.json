@@ -1,0 +1,54 @@
+{
+  "dikunci": "2026-12-23T07:41:37",
+  "model": "LightGBM, dipulihkan + ketidakpastian",
+  "seed": 20261223,
+  "kuantil": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "param": {
+    "n_estimators": 120,
+    "learning_rate": 0.15,
+    "num_leaves": 31,
+    "min_child_samples": 200,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "max_bin": 127,
+    "random_state": 20261223,
+    "n_jobs": 6,
+    "verbose": -1
+  },
+  "pemulihan": {
+    "jendela": 14,
+    "kuat": 8.0
+  },
+  "produk_dikeluarkan": [
+    267,
+    589
+  ],
+  "data_latih": "28 Mar s.d. 25 Jun 2024",
+  "data_uji": "26 Jun s.d. 2 Jul 2024",
+  "ukuran_utama": "persen penurunan biaya rata-rata lima kuantil terhadap Kuantil 28 hari, uji nyata, hari dengan stok lengkap, selang 95% bootstrap per toko",
+  "berhasil_jika": "batas bawah selang di atas 0",
+  "ukuran_pendamping": [
+    "terhadap Rata-rata 4 minggu",
+    "terhadap Minggu lalu",
+    "terhadap LightGBM, mentah",
+    "uji stok habis buatan",
+    "cakupan kuantil"
+  ],
+  "catatan_sebelum_dibuka": "Terhadap LightGBM mentah pada hari nyata, model utama unggul 1,7% di validasi dua minggu tetapi kalah 3,4% pada gladi bersih 12-18 Jun. Arah perbandingan ini belum pasti. Hari dengan stok lengkap cenderung lebih sepi.",
+  "sha256": {
+    "data": "e6127ebe1149b4ca90b1cf892766fd1f72b3aa83f186bbc28e83722e6dda3e35",
+    "pemulihan": "8a9571a9a094eca764018cc249e5e9424ac86e607a65e6e3fe8ba7868b7407ce",
+    "uji_pemulihan": "5bf98f56856ece525c45752999113ea753ac169d559bb8b8ef4205bc9a1fc229",
+    "prakiraan": "1de8507233be3785c2ba34817375f46b1163a3a7d4fecadf0f542bc56edb317d",
+    "uji_prakiraan": "45fde035c0ec3304ef4272f9d9d5da94387e4f6161000f1dcfedf6119c581fc2",
+    "keputusan": "fb347aa6dd38e4394cd3ecb9eecbebaf74494c9134dcc1fd1fb8a32028a50fc7",
+    "uji_akhir": "673df6f498a7e938ced4a4d18d9b5c531cc1379db9e4c957ba0c2cfa77980637"
+  }
+}

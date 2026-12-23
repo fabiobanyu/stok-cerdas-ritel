@@ -1,0 +1,22 @@
+masa,acuan,tanggal,hemat_%,andil_%,rata_penjualan
+Gladi bersih,Kuantil 28 hari,2024-06-12,12.043,9.849,0.818
+Gladi bersih,Kuantil 28 hari,2024-06-13,16.714,13.883,0.786
+Gladi bersih,Kuantil 28 hari,2024-06-14,13.498,11.599,0.839
+Gladi bersih,Kuantil 28 hari,2024-06-15,23.873,22.073,1.147
+Gladi bersih,Kuantil 28 hari,2024-06-16,24.384,22.296,1.161
+Gladi bersih,Kuantil 28 hari,2024-06-17,7.851,5.865,0.879
+Gladi bersih,Kuantil 28 hari,2024-06-18,17.79,14.437,0.925
+Uji akhir,Kuantil 28 hari,2024-06-26,8.078,6.206,0.97
+Uji akhir,Kuantil 28 hari,2024-06-27,12.236,10.184,0.984
+Uji akhir,Kuantil 28 hari,2024-06-28,-0.556,-0.496,0.97
+Uji akhir,Kuantil 28 hari,2024-06-29,10.997,13.097,1.203
+Uji akhir,Kuantil 28 hari,2024-06-30,43.168,55.432,1.37
+Uji akhir,Kuantil 28 hari,2024-07-01,8.486,6.558,0.926
+Uji akhir,Kuantil 28 hari,2024-07-02,11.282,9.019,0.957
+Uji akhir,"LightGBM, mentah",2024-06-26,-8.536,13.959,0.97
+Uji akhir,"LightGBM, mentah",2024-06-27,-4.359,7.668,0.984
+Uji akhir,"LightGBM, mentah",2024-06-28,-11.785,23.781,0.97
+Uji akhir,"LightGBM, mentah",2024-06-29,-17.179,39.053,1.203
+Uji akhir,"LightGBM, mentah",2024-06-30,7.134,-14.09,1.37
+Uji akhir,"LightGBM, mentah",2024-07-01,-8.591,14.061,0.926
+Uji akhir,"LightGBM, mentah",2024-07-02,-9.57,15.568,0.957

@@ -1,0 +1,13 @@
+pemulihan_dilatih,hari_dinilai,jumlah_hari,metode,acuan,hemat_%,bawah,atas
+lengkap,Hanya hari stok lengkap,67298,"LightGBM, dipulihkan + ketidakpastian","LightGBM, mentah",-16.241,-16.908,-15.58
+lengkap,Hanya hari stok lengkap,67298,"LightGBM, permintaan asli","LightGBM, mentah",-22.767,-23.567,-21.895
+lengkap,Hanya hari stok lengkap,67298,"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari,-9.189,-10.021,-8.37
+lengkap,Semua hari,123296,"LightGBM, dipulihkan + ketidakpastian","LightGBM, mentah",14.819,14.354,15.291
+lengkap,Semua hari,123296,"LightGBM, permintaan asli","LightGBM, mentah",16.351,15.793,16.947
+lengkap,Semua hari,123296,"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari,22.762,22.191,23.342
+pola,Hanya hari stok lengkap,67298,"LightGBM, dipulihkan + ketidakpastian","LightGBM, mentah",-16.47,-17.129,-15.806
+pola,Hanya hari stok lengkap,67298,"LightGBM, permintaan asli","LightGBM, mentah",-22.767,-23.567,-21.895
+pola,Hanya hari stok lengkap,67298,"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari,-9.404,-10.248,-8.575
+pola,Semua hari,123296,"LightGBM, dipulihkan + ketidakpastian","LightGBM, mentah",14.534,14.07,15.005
+pola,Semua hari,123296,"LightGBM, permintaan asli","LightGBM, mentah",16.351,15.793,16.947
+pola,Semua hari,123296,"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari,22.503,21.937,23.057

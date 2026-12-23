@@ -1,0 +1,6 @@
+metode,acuan,hemat_%,bawah,atas
+"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari,15.29,14.35,16.243
+"LightGBM, dipulihkan + ketidakpastian","Kuantil 28 hari, tanpa hari stok habis",17.084,16.044,18.224
+"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari + pola mingguan,13.106,12.163,14.079
+"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari dari permintaan pulihan,11.059,10.148,11.976
+"LightGBM, dipulihkan + ketidakpastian",Kuantil 28 hari dari permintaan pulihan + pola mingguan,8.082,7.265,8.983

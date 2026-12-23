@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stok Cerdas: saran stok harian untuk toko</title>
+<meta name="description" content="Coba model yang menyarankan stok 7 hari ke depan dari data penjualan 898 toko, lalu lihat hasil ujinya.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Stok Cerdas: berapa stok yang perlu disiapkan toko?">
+<meta property="og:description" content="Pilih produk, atur rugi kehabisan dan rugi terbuang, lalu bandingkan saran stok dengan penjualan yang benar-benar terjadi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffd84d'/%3E%3Cpath d='M7 25V14h5v11zm7 0V8h5v17zm7 0V18h5v7z' fill='%2316243a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="atas">
+  <p class="merek">Stok Cerdas</p>
+  <h1>Berapa stok yang perlu disiapkan toko minggu ini?</h1>
+  <p class="pengantar">Pilih produk dan tentukan mana yang lebih merugikan: kehabisan stok atau barang terbuang. Model menyarankan stok untuk 7 hari, lalu Anda bisa melihat apa yang benar-benar terjadi.</p>
+</header>
+
+<noscript><p class="pengantar" style="padding:0 24px">Halaman ini memerlukan JavaScript. Aktifkan JavaScript di peramban, lalu muat ulang halaman.</p></noscript>
+<main>
+<section class="alat" aria-label="Alat saran stok">
+  <form class="kendali" id="kendali">
+    <div class="isian">
+      <label for="deret">Produk di toko</label>
+      <div class="pilih">
+        <select id="deret"></select>
+        <button type="button" id="acak">Pilih acak</button>
+      </div>
+    </div>
+    <div class="isian">
+      <label for="cu">Rugi per unit jika kehabisan <output id="cu-nilai" for="cu"></output></label>
+      <input type="range" id="cu" min="500" max="9000" step="500" value="3000">
+    </div>
+    <div class="isian">
+      <label for="co">Rugi per unit jika terbuang <output id="co-nilai" for="co"></output></label>
+      <input type="range" id="co" min="500" max="9000" step="500" value="1000">
+    </div>
+    <p class="tingkat" id="tingkat" aria-live="polite"></p>
+    <fieldset class="cara">
+      <legend>Cara menghitung stok</legend>
+      <label><input type="radio" name="cara" value="utama" checked><span>Model utama<small>belajar dari permintaan yang dipulihkan</small></span></label>
+      <label><input type="radio" name="cara" value="mentah"><span>Model mentah<small>belajar dari penjualan tercatat</small></span></label>
+      <label><input type="radio" name="cara" value="acuan"><span>Aturan sederhana<small>kuantil penjualan 28 hari terakhir</small></span></label>
+    </fieldset>
+  </form>
+
+  <div class="hasil">
+    <h2 id="judul-rak"></h2>
+    <div class="rak" id="rak"></div>
+    <ul class="kunci" aria-label="Keterangan rak">
+      <li><i class="k-label"></i>Saran stok (unit indeks)</li>
+      <li><i class="k-jual"></i>Terjual</li>
+      <li><i class="k-sisa"></i>Sisa</li>
+      <li><i class="k-kurang"></i>Kurang</li>
+      <li><i class="k-tahu"></i>Stok habis, permintaan asli tidak diketahui</li>
+    </ul>
+    <p class="mingguan" id="mingguan" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="riwayat">
+  <h2>Dari mana angkanya berasal</h2>
+  <p id="ket-riwayat"></p>
+  <div class="grafik" id="grafik"></div>
+  <ul class="kunci" id="kunci-grafik" aria-label="Keterangan grafik"></ul>
+  <details>
+    <summary>Lihat angka 7 hari</summary>
+    <div class="gulung"><table id="tabel"></table></div>
+  </details>
+</section>
+
+<section class="uji">
+  <h2>Hasil uji di semua toko</h2>
+  <p id="ket-uji"></p>
+  <div class="dua" id="batang"></div>
+  <p class="catatan" id="hemat"></p>
+  <p class="catatan" id="masa"></p>
+</section>
+
+<section class="telaah">
+  <div>
+    <h2>Mengapa model mentah terlihat lebih murah?</h2>
+    <p>Hari nyata hanya bisa dinilai saat stoknya lengkap, dan hari seperti itu cenderung lebih sepi. Model yang menyetok lebih sedikit jadi diuntungkan.</p>
+    <p>Simulasi pada masa validasi menunjukkan dampaknya, karena di sana permintaan asli diketahui. Bahkan model yang belajar dari permintaan asli tampak lebih mahal jika hanya hari stok lengkap yang dinilai. Saat semua hari dihitung, hasilnya berbalik.</p>
+    <p>Di toko nyata, permintaan saat stok habis tidak pernah tercatat, jadi pemenang untuk semua hari belum bisa dipastikan. Halaman ini dibuka dengan model utama karena model itu yang ditetapkan sebelum uji. Dua cara lain bisa dipilih di atas.</p>
+  </div>
+  <div id="simulasi"></div>
+</section>
+
+<section class="kerja">
+  <h2>Cara kerjanya</h2>
+  <ol>
+    <li><h3>Memulihkan permintaan</h3><p>Saat barang habis, penjualan berhenti tercatat padahal pembeli masih ada. LightGBM menaksir penjualan yang hilang dari jam-jam sebelumnya dan kebiasaan produk itu.</p></li>
+    <li><h3>Memprakirakan 7 hari</h3><p>Model memberi lima tingkat permintaan, dari kuantil 50% sampai 90%, memakai pola mingguan, diskon, libur, serta tren produk dan toko.</p></li>
+    <li><h3>Memilih stok</h3><p>Tingkat aman = rugi kehabisan / (rugi kehabisan + rugi terbuang). Rugi Rp3.000 dan Rp1.000 menghasilkan 75%, jadi stok ditujukan agar cukup pada 75% hari.</p></li>
+  </ol>
+</section>
+
+<section class="batas">
+  <h2>Yang perlu diketahui</h2>
+  <ul>
+    <li>Penjualan memakai unit indeks karena angka aslinya disamarkan penyedia data. Nama toko dan produk juga tidak tersedia.</li>
+    <li>Nilai rupiah adalah skenario yang Anda atur, bukan kerugian toko sebenarnya.</li>
+    <li>Sisa barang dianggap terbuang pada akhir hari, dan stok diisi sekali setiap pagi.</li>
+    <li>Datanya dari Tiongkok, dengan satu minggu uji: 26 Juni sampai 2 Juli 2024.</li>
+    <li>Demo memuat 200 deret toko-produk yang diambil acak menurut volume penjualan, bukan dipilih yang hasilnya bagus. Dua produk dengan catatan diskon yang janggal tidak diikutkan.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Data: <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K</a>, Dingdong-Inc, CC BY 4.0, diolah. Makalah: Wang dkk., <a href="https://arxiv.org/abs/2505.16319">arXiv:2505.16319</a>.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

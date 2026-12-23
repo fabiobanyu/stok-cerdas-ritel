@@ -1,0 +1,9 @@
+skenario,masa,metode,WAPE_%,WPE_%
+Pola habis nyata ditempel,latih (disisihkan),Profil jam + kebiasaan,20.104,5.742
+Pola habis nyata ditempel,latih (disisihkan),LightGBM,17.61,-0.235
+Pola habis nyata ditempel,validasi,Profil jam + kebiasaan,18.468,2.675
+Pola habis nyata ditempel,validasi,LightGBM,17.735,-3.475
+Stok terbatas,latih (disisihkan),Profil jam + kebiasaan,15.398,3.742
+Stok terbatas,latih (disisihkan),LightGBM,13.087,0.256
+Stok terbatas,validasi,Profil jam + kebiasaan,14.922,1.58
+Stok terbatas,validasi,LightGBM,14.052,-2.953
