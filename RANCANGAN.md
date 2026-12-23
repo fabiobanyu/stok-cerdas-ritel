@@ -1,5 +1,7 @@
 # Rancangan: Stok Cerdas
 
+<div align="justify">
+
 Ditulis sebelum analisis dimulai (23 Des 2026). Perubahan setelahnya dicatat di bagian 11.
 
 ## 1. Tujuan
@@ -135,3 +137,5 @@ Database atau SQL, data real-time, login, deep learning, dan klaim penghematan r
 ## 11. Perubahan dari rancangan
 - **Demo tidak dibuka dengan cara yang menang.** Bagian 5 menyatakan demo memakai cara yang menang. Pada hari nyata dengan stok lengkap, model tanpa pemulihan lebih murah. Demo tetap dibuka dengan model utama karena model itu yang dikunci sebelum uji, dan simulasi menunjukkan penilaian hari stok lengkap bisa membalik pemenang. Kekalahannya ditulis di halaman yang sama dan ketiga cara bisa dipilih.
 - **Telaah tambahan setelah uji akhir** (`src/telaah_akhir.py` dan `src/telaah_lanjutan.py`) hanya menjelaskan hasil. Model tidak diubah.
+
+</div>

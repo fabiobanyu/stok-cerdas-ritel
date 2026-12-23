@@ -1,5 +1,7 @@
 # Stok Cerdas
 
+<div align="justify">
+
 Berapa stok yang perlu disiapkan toko untuk 7 hari ke depan, jika data penjualannya sendiri tidak lengkap? Saat barang habis, penjualan berhenti tercatat padahal pembeli masih ada. Proyek ini menaksir permintaan yang hilang, memprakirakan permintaan, lalu mengubahnya menjadi saran stok.
 
 **[Coba demonya](https://fabiobanyu.github.io/stok-cerdas-ritel/)**
@@ -150,3 +152,5 @@ Jalankan analisis secara berurutan. Baris `uji_akhir latihan` adalah gladi bersi
 ## Lisensi
 
 Kode berlisensi [MIT](LICENSE), hak cipta Fabio Banyu Cyto. Data tetap mengikuti lisensi aslinya, CC BY 4.0.
+
+</div>

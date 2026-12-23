@@ -165,7 +165,7 @@ function gambarUji({ cu, co }) {
 function gambarTetap() {
   const h = D.hemat.nyata.acuan, [validasi, gladi, akhir] = D.masa;
   $("hemat").textContent = `Ukuran utama ditetapkan sebelum data uji dibuka: rata-rata lima tingkat aman pada hari nyata. Hasilnya, model utama ${angka(h[0])}% lebih murah daripada aturan sederhana (selang 95%: ${angka(h[1])} sampai ${angka(h[2])}%). Sebesar ${angka(D.puncak.andil)}% dari penghematan itu berasal dari satu hari yang sangat ramai, Minggu 30 Juni. Tanpa hari itu, keunggulannya ${angka(D.puncak.tanpa)}%.`;
-  $("masa").textContent = `Terhadap model mentah, hasilnya berubah antarminggu: model utama ${angka(validasi)}% lebih murah saat validasi, ${angka(-gladi)}% lebih mahal saat percobaan 12-18 Juni, dan ${angka(-akhir)}% lebih mahal saat uji akhir.`;
+  $("masa").textContent = `Terhadap model mentah, hasilnya berubah antarminggu: model utama ${angka(validasi)}% lebih murah saat validasi, ${angka(-gladi)}% lebih mahal saat per\u00ADcoba\u00ADan 12-18 Juni, dan ${angka(-akhir)}% lebih mahal saat uji akhir.`;
   const nama = { mentah: "Model mentah", utama: "Model utama", asli: "Belajar dari permintaan asli" };
   $("simulasi").innerHTML = `<h3>Biaya pada simulasi, model mentah = 100</h3>` +
     [["lengkap", "Jika hanya hari stok lengkap yang dinilai"], ["semua", "Jika semua hari dinilai"]].map(([k, judul]) => {

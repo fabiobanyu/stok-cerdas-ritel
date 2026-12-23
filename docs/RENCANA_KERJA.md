@@ -1,5 +1,7 @@
 # Rencana Kerja: Stok Cerdas
 
+<div align="justify">
+
 **Tujuan:** mengubah prakiraan permintaan menjadi saran stok harian, lalu mengujinya terhadap aturan sederhana.
 **Rancangan:** [RANCANGAN.md](../RANCANGAN.md).
 
@@ -45,3 +47,5 @@ Berkas: `demo/`, `stok_cerdas.ipynb`, `README.md`
 3. Produk yang jarang laku: profil jam per produk terlalu berisik, perlu ditarik ke profil kategori.
 4. Diskon besar mendadak: permintaan melonjak dari nol.
 5. Penggeser biaya bernilai nol di demo: saran stok harus tetap masuk akal.
+
+</div>

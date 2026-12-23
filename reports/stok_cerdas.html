@@ -7802,12 +7802,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="Stok-Cerdas:-berapa-stok-yang-harus-disiapkan-toko?"><strong>Stok Cerdas: berapa stok yang harus disiapkan toko?</strong><a class="anchor-link" href="#Stok-Cerdas:-berapa-stok-yang-harus-disiapkan-toko?">¶</a></h2><p>Saat barang habis, penjualan berhenti tercatat padahal pembeli masih ada. Notebook ini menaksir permintaan yang hilang, memprakirakan permintaan 7 hari ke depan, lalu mengubahnya menjadi saran jumlah stok.</p>
 <p><strong>Status:</strong> analisis selesai sampai uji akhir (26 Jun-2 Jul 2024). Model dikunci sebelum data uji dibuka dan tidak diubah setelahnya. Hasilnya bisa dicoba di <code>demo/index.html</code>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=eaf56c86">
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eaf56c86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7819,7 +7821,7 @@ a.anchor-link {
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTML</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span><span class="p">,</span> <span class="n">display</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">keputusan</span><span class="p">,</span> <span class="n">pemulihan</span><span class="p">,</span> <span class="n">periksa_data</span><span class="p">,</span> <span class="n">prakiraan</span><span class="p">,</span> <span class="n">uji_pemulihan</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">GAMBAR</span><span class="p">,</span> <span class="n">OLAHAN</span><span class="p">,</span> <span class="n">TABEL</span>
@@ -7838,7 +7840,28 @@ a.anchor-link {
 
 <span class="k">def</span><span class="w"> </span><span class="nf">tabel</span><span class="p">(</span><span class="n">nama</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">TABEL</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nama</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+
+
+<span class="n">HTML</span><span class="p">(</span><span class="s2">"""&lt;style&gt;</span>
+<span class="s2">.jp-RenderedMarkdown p, .jp-RenderedMarkdown li, .text_cell_render p, .text_cell_render li { text-align: justify !important; }</span>
+<span class="s2">.jp-RenderedMarkdown pre { font-family: Consolas, monospace !important; }</span>
+<span class="s2">&lt;/style&gt;"""</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<style>
+.jp-RenderedMarkdown p, .jp-RenderedMarkdown li, .text_cell_render p, .text_cell_render li { text-align: justify !important; }
+.jp-RenderedMarkdown pre { font-family: Consolas, monospace !important; }
+</style>
 </div>
 </div>
 </div>
@@ -7850,8 +7873,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="1.-Mengenal-data"><strong>1. Mengenal data</strong><a class="anchor-link" href="#1.-Mengenal-data">¶</a></h2><p>Satu baris berisi satu produk di satu toko pada satu hari, lengkap dengan penjualan dan status stok untuk 24 jam. Nilai status <code>1</code> berarti stok habis. Arti ini diuji pada semua baris di <code>tests/test_data.py</code>.</p>
 <p>Penjualan memakai satuan indeks karena angka aslinya disamarkan oleh penyedia data.</p>
+</div>
 </div>
 </div>
 </div>
@@ -7969,7 +7994,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Kapan-stok-habis?"><strong>Kapan stok habis?</strong><a class="anchor-link" href="#Kapan-stok-habis?">¶</a></h3><p>Stok paling aman pagi hari setelah pengisian, lalu terus menipis sampai malam.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8006,7 +8033,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Hari-seperti-apa-yang-kehabisan-stok?"><strong>Hari seperti apa yang kehabisan stok?</strong><a class="anchor-link" href="#Hari-seperti-apa-yang-kehabisan-stok?">¶</a></h3><p>Hari yang habis 1-8 jam mencatat penjualan <strong>di atas</strong> rata-rata, padahal sebagian penjualannya hilang. Artinya, hari dengan stok lengkap cenderung lebih sepi, sehingga menilai model hanya pada hari lengkap bisa menyesatkan.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8043,6 +8072,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="2.-Memulihkan-permintaan-yang-hilang"><strong>2. Memulihkan permintaan yang hilang</strong><a class="anchor-link" href="#2.-Memulihkan-permintaan-yang-hilang">¶</a></h2><h3 id="Rumus"><strong>Rumus</strong><a class="anchor-link" href="#Rumus">¶</a></h3><p><strong>D = S + (w x K + S) / (w + p) x (1 - p)</strong></p>
 <table>
 <thead>
@@ -8089,6 +8119,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a72085e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8130,6 +8161,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Cara-menguji"><strong>Cara menguji</strong><a class="anchor-link" href="#Cara-menguji">¶</a></h3><p>Permintaan asli pada hari yang habis tidak pernah diketahui. Karena itu, dipakai hari yang stoknya lengkap: sebagian jamnya disembunyikan, ditaksir, lalu dibandingkan dengan nilai asli.</p>
 <table>
 <thead>
@@ -8150,6 +8182,7 @@ a.anchor-link {
 </tbody>
 </table>
 <p>Model belajar dari data s.d. 11 Jun dan dinilai pada 12-25 Jun 2024.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8192,7 +8225,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Satu-contoh-nyata,-langkah-demi-langkah"><strong>Satu contoh nyata, langkah demi langkah</strong><a class="anchor-link" href="#Satu-contoh-nyata,-langkah-demi-langkah">¶</a></h3><p>Dipilih otomatis: hari pertama pada masa validasi dengan 4-8 jam habis dan kebiasaan di atas 5 unit.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8349,10 +8384,12 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="3.-Hasil-uji-pemulihan"><strong>3. Hasil uji pemulihan</strong><a class="anchor-link" href="#3.-Hasil-uji-pemulihan">¶</a></h2><ul>
 <li><strong>WAPE:</strong> total galat dibagi total permintaan asli. Makin kecil makin baik.</li>
 <li><strong>WPE:</strong> kecenderungan taksiran. Negatif berarti terlalu rendah.</li>
 </ul>
+</div>
 </div>
 </div>
 </div>
@@ -8488,7 +8525,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Apakah-keunggulan-LightGBM-hanya-kebetulan?"><strong>Apakah keunggulan LightGBM hanya kebetulan?</strong><a class="anchor-link" href="#Apakah-keunggulan-LightGBM-hanya-kebetulan?">¶</a></h3><p>Tabel berisi selang 95% selisih WAPE (pembanding dikurangi LightGBM) dari bootstrap per toko. Selang yang seluruhnya di atas nol berarti LightGBM lebih baik secara konsisten.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8594,7 +8633,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Apakah-taksirannya-condong-ke-satu-arah?"><strong>Apakah taksirannya condong ke satu arah?</strong><a class="anchor-link" href="#Apakah-taksirannya-condong-ke-satu-arah?">¶</a></h3><p>LightGBM hampir tanpa bias pada hari latih yang disisihkan, tetapi terlalu rendah pada masa validasi. Pola permintaan bergeser antarwaktu, sehingga arah galat juga diperiksa pada tahap prakiraan.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8723,7 +8764,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Berapa-permintaan-yang-tidak-tercatat?"><strong>Berapa permintaan yang tidak tercatat?</strong><a class="anchor-link" href="#Berapa-permintaan-yang-tidak-tercatat?">¶</a></h3><p>Angka ini <strong>taksiran</strong>, dinyatakan sebagai persen dari penjualan tercatat. Kolom kedua mengabaikan hari yang habis sepanjang jam buka, karena pada hari itu tidak ada petunjuk sama sekali.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8798,6 +8841,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="4.-Prakiraan-permintaan-7-hari"><strong>4. Prakiraan permintaan 7 hari</strong><a class="anchor-link" href="#4.-Prakiraan-permintaan-7-hari">¶</a></h2><p>Model memberi lima angka untuk tiap hari, yaitu kuantil 50%, 60%, 70%, 80%, dan 90%. Kuantil 80% berarti permintaan diharapkan tidak melebihi angka itu pada 80% hari. Tahap berikutnya memilih salah satunya sebagai jumlah stok.</p>
 <p>Bahan prakiraan:</p>
 <ul>
@@ -8810,13 +8854,16 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=07cec564">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Dua-produk-dikeluarkan"><strong>Dua produk dikeluarkan</strong><a class="anchor-link" href="#Dua-produk-dikeluarkan">¶</a></h3><p>Diskon produk 267 dan 589 hampir selalu tercatat 0 dan penjualannya jauh di atas produk lain. Arti nilai 0 itu tidak dijelaskan penyedia data. Pada enam produk lain, diskon 0 hanya muncul di sebagian kecil baris dan dibaca sebagai tanpa diskon.</p>
+</div>
 </div>
 </div>
 </div>
@@ -8947,7 +8994,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Melatih-dari-hasil-pemulihan"><strong>Melatih dari hasil pemulihan</strong><a class="anchor-link" href="#Melatih-dari-hasil-pemulihan">¶</a></h3><p>Nilai pemulihan adalah taksiran, jadi tampak lebih tenang daripada permintaan asli. Supaya rentangnya tidak terlalu sempit, sasaran latih diberi variasi acak sebesar galat pemulihan pada hari yang disisihkan.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9006,7 +9055,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Contoh-prakiraan"><strong>Contoh prakiraan</strong><a class="anchor-link" href="#Contoh-prakiraan">¶</a></h3><p>Deret ini dipilih otomatis: cukup laku, sering kehabisan stok, dan galatnya paling dekat ke nilai tengah kelompoknya. Jadi ini contoh biasa, bukan yang terbaik.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9043,6 +9094,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="5.-Hasil-uji-prakiraan"><strong>5. Hasil uji prakiraan</strong><a class="anchor-link" href="#5.-Hasil-uji-prakiraan">¶</a></h2><h3 id="Ukuran-biaya"><strong>Ukuran biaya</strong><a class="anchor-link" href="#Ukuran-biaya">¶</a></h3><p><strong>Biaya = q x kurang + (1 - q) x lebih</strong></p>
 <table>
 <thead>
@@ -9093,6 +9145,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </tbody>
 </table>
 <p>Pada uji kedua permintaan asli diketahui pada hari yang stok aslinya lengkap, jadi manfaat pemulihan bisa diukur langsung. Kedua uji perlu beberapa menit, sehingga notebook membaca hasil yang sudah disimpan. Untuk mengulang: <code>python -m src.uji_prakiraan nyata</code>, <code>python -m src.uji_prakiraan buatan</code>, lalu <code>python -m src.grafik_prakiraan</code>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9349,7 +9402,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Berapa-penghematannya?"><strong>Berapa penghematannya?</strong><a class="anchor-link" href="#Berapa-penghematannya?">¶</a></h3><p>Tabel berisi penurunan biaya model utama terhadap tiap pembanding, dengan selang 95% dari bootstrap per toko.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9480,7 +9535,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Apakah-tingkat-amannya-tercapai?"><strong>Apakah tingkat amannya tercapai?</strong><a class="anchor-link" href="#Apakah-tingkat-amannya-tercapai?">¶</a></h3><p>Pada uji stok habis buatan, model dari data mentah jauh di bawah sasaran karena belajar dari penjualan yang terpotong. Pemulihan menutup sebagian besar selisihnya, tetapi belum semuanya.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9517,6 +9574,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="6.-Mengubah-prakiraan-menjadi-stok"><strong>6. Mengubah prakiraan menjadi stok</strong><a class="anchor-link" href="#6.-Mengubah-prakiraan-menjadi-stok">¶</a></h2><p><strong>q = Cu / (Cu + Co)</strong></p>
 <table>
 <thead>
@@ -9545,6 +9603,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </tbody>
 </table>
 <p><strong>Contoh:</strong> Cu Rp3.000 dan Co Rp1.000 menghasilkan q = 3.000 / 4.000 = 0,75. Stok yang disarankan berada di tengah antara kuantil 70% dan 80%.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9588,7 +9647,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Satu-contoh-saran"><strong>Satu contoh saran</strong><a class="anchor-link" href="#Satu-contoh-saran">¶</a></h3><p>Deret yang sama dengan contoh prakiraan, untuk 26 Jun 2024. Satuannya unit indeks.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9678,9 +9739,11 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h2 id="7.-Uji-akhir"><strong>7. Uji akhir</strong><a class="anchor-link" href="#7.-Uji-akhir">¶</a></h2><p>Sebelum data uji dibuka, model, ukuran keberhasilan, dan sidik kodenya dicatat di <code>docs/kunci_model.json</code>. Model lalu dilatih ulang s.d. 25 Jun dan diuji pada 26 Jun-2 Jul. Setelah itu data uji hanya dibaca lagi untuk mengisi demo dan membuat telaah.</p>
 <p><strong>Ukuran utama:</strong> penurunan biaya terhadap kuantil 28 hari pada hari dengan stok lengkap. Berhasil jika seluruh selang 95% di atas nol.</p>
 <p>Untuk mengulang: <code>python -m src.uji_akhir akhir nyata</code>, <code>python -m src.uji_akhir akhir buatan</code>, <code>python -m src.siapkan_demo rekam nyata</code>, <code>python -m src.telaah_akhir</code>, <code>python -m src.telaah_lanjutan simulasi lengkap</code>, <code>python -m src.telaah_lanjutan simulasi pola</code>, <code>python -m src.telaah_lanjutan tulis</code>, lalu <code>python -m src.grafik_akhir</code>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9837,7 +9900,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <p>Ukuran utama <strong>berhasil</strong>. Namun pada hari nyata, model yang sama tanpa pemulihan justru lebih murah. Pada stok habis buatan, hasilnya berbalik.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9848,8 +9913,10 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Mengapa-hasilnya-berbalik?"><strong>Mengapa hasilnya berbalik?</strong><a class="anchor-link" href="#Mengapa-hasilnya-berbalik?">¶</a></h3><p>Telaah ini dibuat setelah uji akhir dan tidak dipakai mengubah model.</p>
 <p>Uji hari nyata hanya menilai hari dengan stok lengkap, dan hari seperti itu cenderung lebih sepi. Dampaknya diukur dengan simulasi pada masa validasi, karena di sana permintaan asli diketahui. Pembandingnya termasuk model yang belajar langsung dari permintaan asli.</p>
+</div>
 </div>
 </div>
 </div>
@@ -9995,6 +10062,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <ul>
 <li><strong>Hanya hari stok lengkap:</strong> model utama tampak lebih mahal daripada model mentah, begitu juga model yang belajar dari permintaan asli.</li>
 <li><strong>Semua hari:</strong> hasilnya berbalik, keduanya lebih murah.</li>
@@ -10005,13 +10073,16 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=telaah-cakupan">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Mengapa-sasaran-50%25-tidak-dipakai-per-kelompok-hari?"><strong>Mengapa sasaran 50% tidak dipakai per kelompok hari?</strong><a class="anchor-link" href="#Mengapa-sasaran-50%25-tidak-dipakai-per-kelompok-hari?">¶</a></h3><p>Prakiraan tengah seharusnya mencukupi 50% dari <strong>semua hari</strong>. Hari stok habis cenderung lebih ramai, jadi angkanya wajar di bawah 50%. Hari stok lengkap wajar di atas 50%. Model yang belajar dari permintaan asli pun menunjukkan pola yang sama.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10048,7 +10119,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Apakah-hasilnya-stabil-antarminggu?"><strong>Apakah hasilnya stabil antarminggu?</strong><a class="anchor-link" href="#Apakah-hasilnya-stabil-antarminggu?">¶</a></h3><p>Keunggulan terhadap kuantil 28 hari bertahan di tiga masa. Terhadap model mentah, arahnya berubah. Selang 95% hanya menghitung perbedaan antartoko, bukan antarminggu.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10161,7 +10234,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Apakah-hasilnya-bertumpu-pada-satu-hari?"><strong>Apakah hasilnya bertumpu pada satu hari?</strong><a class="anchor-link" href="#Apakah-hasilnya-bertumpu-pada-satu-hari?">¶</a></h3><p>Ya, sebagian besar. Minggu 30 Juni adalah hari paling ramai dalam data. Kuantil 28 hari tidak membedakan hari kerja dan akhir pekan, sehingga jauh tertinggal pada hari itu. Selang 95% per toko tidak memperlihatkan ketergantungan ini.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10257,7 +10332,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Bagaimana-jika-aturan-sederhananya-lebih-baik?"><strong>Bagaimana jika aturan sederhananya lebih baik?</strong><a class="anchor-link" href="#Bagaimana-jika-aturan-sederhananya-lebih-baik?">¶</a></h3><p>Pembanding ini dihitung setelah uji akhir. Permintaan pulihan dan pola mingguan membuat aturan sederhana lebih kuat, sehingga keunggulan model utama mengecil.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10356,7 +10433,9 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Berapa-yang-terlayani-dan-berapa-yang-tersisa?"><strong>Berapa yang terlayani dan berapa yang tersisa?</strong><a class="anchor-link" href="#Berapa-yang-terlayani-dan-berapa-yang-tersisa?">¶</a></h3><p>Pada sisa stok yang sama, kedua model melayani permintaan hampir sama banyak dan keduanya mengungguli kuantil 28 hari. Pemulihan terutama menggeser jumlah stok ke atas, sehingga sisa stok model utama paling banyak.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10514,7 +10593,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
     <span class="sa">f</span><span class="s2">"- **Sisa stok:** pada tingkat aman 75%, sisa model utama </span><span class="si">{</span><span class="n">angka</span><span class="p">(</span><span class="n">sisa</span><span class="p">[</span><span class="n">utama</span><span class="p">])</span><span class="si">}</span><span class="s2">% dari permintaan, "</span>
     <span class="sa">f</span><span class="s2">"model mentah </span><span class="si">{</span><span class="n">angka</span><span class="p">(</span><span class="n">sisa</span><span class="p">[</span><span class="s1">'LightGBM, mentah'</span><span class="p">])</span><span class="si">}</span><span class="s2">%, dan kuantil 28 hari </span><span class="si">{</span><span class="n">angka</span><span class="p">(</span><span class="n">sisa</span><span class="p">[</span><span class="s1">'Kuantil 28 hari'</span><span class="p">])</span><span class="si">}</span><span class="s2">%."</span><span class="p">,</span>
     <span class="s2">"- **Pelajaran:** menilai model hanya pada hari dengan stok lengkap menguntungkan model yang menyetok lebih sedikit."</span><span class="p">]</span>
-<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">isi</span><span class="p">)))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s1">'&lt;div align="justify"&gt;</span><span class="se">\n\n</span><span class="s1">'</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">isi</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">&lt;/div&gt;"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -10527,6 +10606,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<div align="justify">
 <ul>
 <li><strong>Pemulihan, pola habis nyata ditempel:</strong> WAPE turun dari 42,0% menjadi 17,8% (validasi).</li>
 <li><strong>Pemulihan, stok terbatas:</strong> WAPE turun dari 31,0% menjadi 14,1% (validasi).</li>
@@ -10542,12 +10622,14 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 </div>
 </div>
 </div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9880451">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div align="justify">
 <h3 id="Batasan"><strong>Batasan</strong><a class="anchor-link" href="#Batasan">¶</a></h3><ul>
 <li>Uji memakai jam yang sengaja disembunyikan. Perilaku pembeli saat stok benar-benar habis bisa berbeda.</li>
 <li>Hari lengkap cenderung lebih sepi daripada hari yang kehabisan stok.</li>
@@ -10559,6 +10641,7 @@ Taksiran = 3,30 + (8 x 5,77 + 3,30) / (8 + 0,647) x 0,353 = <strong>5,32 unit</s
 <li>Data berasal dari 18 kota di Tiongkok selama 90 hari, bukan Indonesia.</li>
 </ul>
 <h3 id="Sumber"><strong>Sumber</strong><a class="anchor-link" href="#Sumber">¶</a></h3><p>FreshRetailNet-50K, Dingdong-Inc, CC BY 4.0. Wang dkk., arXiv:2505.16319.</p>
+</div>
 </div>
 </div>
 </div>
