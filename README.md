@@ -2,7 +2,9 @@
 
 Berapa stok yang perlu disiapkan toko untuk 7 hari ke depan, jika data penjualannya sendiri tidak lengkap? Saat barang habis, penjualan berhenti tercatat padahal pembeli masih ada. Proyek ini menaksir permintaan yang hilang, memprakirakan permintaan, lalu mengubahnya menjadi saran stok.
 
-![Tampilan demo](reports/figures/demo.jpg)
+**[Coba demonya](https://fabiobanyu.github.io/stok-cerdas-ritel/)**
+
+[![Tampilan demo](reports/figures/demo.jpg)](https://fabiobanyu.github.io/stok-cerdas-ritel/)
 
 ## Hasil
 
@@ -62,7 +64,7 @@ Pada hari nyata dengan stok lengkap dan tingkat aman 75%:
 
 ## Demo
 
-Buka `demo/index.html` di peramban. Tidak perlu instalasi atau internet. Demo dibuka dengan model utama karena model itu yang dikunci sebelum uji, bukan karena selalu paling murah.
+Buka [demo online](https://fabiobanyu.github.io/stok-cerdas-ritel/). Tanpa internet, unduh repo ini lalu buka `demo/index.html` di peramban. Demo dibuka dengan model utama karena model itu yang dikunci sebelum uji, bukan karena selalu paling murah.
 
 - Pilih satu dari 200 deret toko-produk, yang diambil acak menurut volume penjualan.
 - Geser rugi kehabisan dan rugi terbuang. Saran stok dihitung ulang saat itu juga.
